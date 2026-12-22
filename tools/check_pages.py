@@ -2,7 +2,7 @@
 
     python tools/check_pages.py
 
-index.html, events/ and groups/: a title, a meta description under 170 characters, the right canonical, one <h1>,
+index.html, events/, groups/ and shabbat/: a title, a meta description under 170 characters, the right canonical, one <h1>,
 JSON-LD that parses (and a FAQPage that matches the on-page FAQ), local files that exist, the phone number of record on every tel:/wa.me link,
 no "וואטסאפ"/"ווטסאפ" spelling where the word stands alone, and every gallery photo in script.js on disk.
 """
@@ -25,7 +25,7 @@ for n in re.findall(r"\['(\d\d)', '", js):
         if not os.path.exists(os.path.join(ROOT, p)):
             bad(f'gallery photo missing: {p}')
 
-for folder in ('', 'events', 'groups'):
+for folder in ('', 'events', 'groups', 'shabbat'):
     page = (folder + '/' if folder else '') + 'index.html'
     url_of_page = SITE + (folder + '/' if folder else '')
     html = open(os.path.join(ROOT, folder, 'index.html'), encoding='utf-8').read()

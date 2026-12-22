@@ -471,3 +471,15 @@ body.no-scroll { overflow: hidden; }
   .lightbox.open { opacity: 1; }
   .faq summary::after { transition: transform 200ms var(--ease); }
 }
+
+/* ===== PRICES ===== */
+.prices { padding: 0 0 var(--section-y); background: var(--bg); }
+.price-list { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--hairline); border-bottom: var(--hairline); }
+.price-list li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 26px 12px; text-align: center; }
+.price-list li + li { border-inline-start: var(--hairline); }
+.price-when { font-weight: 600; color: var(--ink); }
+.price-num { font-family: var(--font-display); font-size: var(--fs-num); line-height: 1; color: var(--ink); white-space: nowrap; }
+.price-num small { font-family: var(--font-text); font-size: var(--fs-caption); color: var(--gray); margin-inline-end: 4px; }
+.price-note { font-size: var(--fs-caption); color: var(--gray); }
+.price-terms { margin-top: var(--s-4); color: var(--gray); }
+.price-terms li { padding: 5px 0; }

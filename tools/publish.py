@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://hamishkan.github.io/'
 INDEXNOW_KEY = '83dc276416e7ab23b5873fa106a41ab4'
 SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'favicon-64.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'llms.txt',
-              'README.md', 'events', 'groups', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
+              'README.md', 'events', 'groups', 'shabbat', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
 
 
 def run(*args):
@@ -33,7 +33,8 @@ def main():
     if subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'check_pages.py')]).returncode:
         sys.exit('check_pages failed: nothing was published')
     for page, names in (('index.html', ('style.css', 'script.js')),
-                        ('events/index.html', ('style.css', 'assets/pages.css')), ('groups/index.html', ('style.css', 'assets/pages.css'))):
+                        ('events/index.html', ('style.css', 'assets/pages.css')), ('groups/index.html', ('style.css', 'assets/pages.css')),
+                        ('shabbat/index.html', ('style.css', 'assets/pages.css'))):
         path = os.path.join(ROOT, page)
         html = open(path, encoding='utf-8', newline='').read()
         up = '../' * page.count('/')
@@ -62,7 +63,7 @@ def main():
     else:
         sys.exit('pushed, but the live site did not update within 5 minutes; check GitHub Pages')
     body = json.dumps({'host': 'hamishkan.github.io', 'key': INDEXNOW_KEY,
-                       'keyLocation': f'{SITE}{INDEXNOW_KEY}.txt', 'urlList': [SITE, SITE + 'events/', SITE + 'groups/']}).encode()
+                       'keyLocation': f'{SITE}{INDEXNOW_KEY}.txt', 'urlList': [SITE, SITE + 'events/', SITE + 'groups/', SITE + 'shabbat/']}).encode()
     req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
     with urllib.request.urlopen(req, timeout=30) as r:
         print('IndexNow:', r.status)

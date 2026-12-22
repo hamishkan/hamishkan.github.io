@@ -166,4 +166,14 @@
       <image:title>אחוזת המשכן – הסלון עם חלונות אל הנוף</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://hamishkan.github.io/shabbat/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hamishkan.github.io/assets/gallery/35.webp</image:loc>
+      <image:title>אחוזת המשכן – מפינת האוכל אל הסלון</image:title>
+    </image:image>
+  </url>
 </urlset>
