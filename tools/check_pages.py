@@ -10,7 +10,7 @@ import json, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://shablonishay.github.io/HaMishkan/'
+SITE = 'https://hamishkan.github.io/'
 PHONE_TEL, PHONE_WA = '0505555925', '972505555925'
 problems = []
 

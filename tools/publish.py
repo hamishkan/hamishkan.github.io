@@ -1,4 +1,4 @@
-"""Publish the site to https://shablonishay.github.io/HaMishkan/
+"""Publish the site to https://hamishkan.github.io/
 
 This folder's git repository IS the live site (GitHub Pages from main), so publishing is:
 run tools/check_pages.py; stamp style.css and script.js in index.html with a content hash
@@ -13,7 +13,7 @@ import hashlib, json, os, re, subprocess, sys, time, urllib.request
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://shablonishay.github.io/HaMishkan/'
+SITE = 'https://hamishkan.github.io/'
 INDEXNOW_KEY = '83dc276416e7ab23b5873fa106a41ab4'
 SITE_FILES = ['index.html', 'style.css', 'script.js', 'favicon.png', 'favicon-64.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'llms.txt',
               'README.md', 'events', 'groups', 'assets', 'tools', '.gitignore', INDEXNOW_KEY + '.txt', 'googlef2f50859eddcb860.html']
@@ -50,8 +50,8 @@ def main():
     run('git', 'push', '-q', 'origin', 'main')
     print('pushed:', run('git', 'log', '--oneline', '-1'))
     want = f'style.css?v={stamp("style.css")}'
-    for _ in range(30):
-        time.sleep(10)
+    for _ in range(75):
+        time.sleep(4)
         try:
             live = urllib.request.urlopen(f'{SITE}?nocache={time.time()}', timeout=20).read().decode('utf-8')
         except OSError:
@@ -61,7 +61,7 @@ def main():
             break
     else:
         sys.exit('pushed, but the live site did not update within 5 minutes; check GitHub Pages')
-    body = json.dumps({'host': 'shablonishay.github.io', 'key': INDEXNOW_KEY,
+    body = json.dumps({'host': 'hamishkan.github.io', 'key': INDEXNOW_KEY,
                        'keyLocation': f'{SITE}{INDEXNOW_KEY}.txt', 'urlList': [SITE, SITE + 'events/', SITE + 'groups/']}).encode()
     req = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
     with urllib.request.urlopen(req, timeout=30) as r:

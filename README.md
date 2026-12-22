@@ -1,7 +1,7 @@
 # אחוזת המשכן — אתר וילה ביבנאל
 
 אתר תדמית לווילה יוקרתית להשכרה ביבנאל, גליל תחתון.
-אתר חי: [shablonishay.github.io/HaMishkan](https://shablonishay.github.io/HaMishkan/)
+אתר חי: [hamishkan.github.io](https://hamishkan.github.io/)
 
 ---
 

@@ -24,4 +24,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://shablonishay.github.io/HaMishkan/sitemap.xml
+Sitemap: https://hamishkan.github.io/sitemap.xml
